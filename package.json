@@ -1,0 +1,50 @@
+{
+  "name": "salmoon-mod-launcher",
+  "version": "1.0.0",
+  "description": "Minecraft Mod Launcher with auto-install for Fabric mods & shaders",
+  "author": "Team.VITA (salmoon_77)",
+  "main": "electron/main.js",
+  "type": "module",
+  "build": {
+    "appId": "com.salmoon.modlauncher",
+    "productName": "Mod Launcher by Salmoon",
+    "files": [
+      "dist/**/*",
+      "electron/**/*"
+    ],
+    "directories": {
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64", "ia32"]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Mod Launcher by Salmoon"
+    }
+  },
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"wait-on http://localhost:5173 && cross-env VITE_DEV_SERVER_URL=http://localhost:5173 electron .\"",
+    "build:ui": "vite build",
+    "build:win": "npm run build:ui && electron-builder --win nsis"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "concurrently": "^8.2.0",
+    "cross-env": "^7.0.3",
+    "vite": "^5.0.0"
+  },
+  "devDependencies": {
+    "electron-builder": "^24.13.3",
+    "electron": "^31.0.0",
+    "wait-on": "^7.2.0"
+  }
+}

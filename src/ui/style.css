@@ -1,0 +1,48 @@
+:root {
+--bg: #0b0d10; /* page bg */
+--panel: #13161a; /* cards */
+--panel-2: #181c22;
+--text: #d9e1ee; /* main text */
+--muted: #94a3b8; /* muted text */
+--accent: #6ee7ff; /* cyan */
+--accent-2: #a78bfa; /* violet */
+--ok: #34d399; /* green */
+--err: #f87171; /* red */
+--shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body { margin: 0; background: radial-gradient(1200px 500px at 80% -10%, rgba(167,139,250,.12), transparent), var(--bg); color: var(--text); font: 14px/1.45 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif; }
+
+
+.wrap { max-width: 980px; margin: 24px auto 40px; padding: 0 20px; }
+.header { margin: 10px 0 22px; }
+.title { font-size: 28px; font-weight: 800; letter-spacing: .2px; }
+.title span { color: var(--accent); }
+.subtitle { color: var(--muted); margin-top: 4px; }
+
+
+.card { background: linear-gradient(180deg, var(--panel), var(--panel-2)); border: 1px solid #1f242d; border-radius: 16px; box-shadow: var(--shadow); padding: 16px 18px; margin: 14px 0; }
+.card h3 { margin: 0 0 8px; font-size: 16px; letter-spacing: .2px; }
+.card .muted { color: var(--muted); }
+
+
+.options { display: flex; gap: 10px; flex-wrap: wrap; margin: 6px 0 8px; }
+.chip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 999px; background: #0d1116; border: 1px solid #222831; cursor: pointer; transition: .15s ease-in-out; user-select: none; }
+.chip:hover { border-color: #2c3541; transform: translateY(-1px); }
+.chip.on { background: rgba(110,231,255,.08); border-color: rgba(110,231,255,.5); }
+.chip input { display: none; }
+
+
+.actions { display: flex; gap: 12px; margin: 6px 0 10px; }
+.btn { background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: #0b0d10; font-weight: 700; padding: 10px 18px; border-radius: 12px; border: none; box-shadow: 0 8px 20px rgba(110,231,255,.25); cursor: pointer; transition: transform .1s ease; }
+.btn:disabled { filter: grayscale(.4); opacity: .6; cursor: not-allowed; }
+.btn:not(:disabled):active { transform: translateY(1px); }
+
+
+.logs .logbox { height: 220px; overflow: auto; background: #0c1015; border: 1px solid #1f242d; border-radius: 12px; padding: 12px; }
+.logs .log { padding: 2px 0; color: #c9d4e3; }
+.logs .log.err { color: var(--err); font-weight: 600; }
+
+
+.footer { color: var(--muted); text-align: center; margin-top: 14px; font-size: 12px; opacity: .9; }
