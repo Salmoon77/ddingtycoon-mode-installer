@@ -1,28 +1,23 @@
 const { contextBridge, ipcRenderer } = require("electron");
 
-console.log("✅ preload loaded and exposing salmoon API");
+console.log("✅ preload loaded");
 
 contextBridge.exposeInMainWorld("salmoon", {
-  startInstall: (selectedShaders) => {
-    console.log("📨 preload → ipcRenderer.invoke('install:start')", selectedShaders);
-    return ipcRenderer.invoke("install:start", { selectedShaders });
+  startInstall: (payload) => ipcRenderer.invoke("install:start", payload),
+  onProgress: (fn) => {
+    const handler = (_e, msg) => fn?.(msg);
+    ipcRenderer.on("install:progress", handler);
+    return () => ipcRenderer.off("install:progress", handler);
   },
-
-  onProgress: (cb) => {
-    const listener = (_ev, msg) => cb(msg);
-    ipcRenderer.on("install:progress", listener);
-    return () => ipcRenderer.removeListener("install:progress", listener);
+  onFinished: (fn) => {
+    const handler = (_e, msg) => fn?.(msg);
+    ipcRenderer.on("install:finished", handler);
+    return () => ipcRenderer.off("install:finished", handler);
   },
-
-  onFinished: (cb) => {
-    const listener = (_ev, data) => cb(data);
-    ipcRenderer.on("install:finished", listener);
-    return () => ipcRenderer.removeListener("install:finished", listener);
+  onError: (fn) => {
+    const handler = (_e, msg) => fn?.(msg);
+    ipcRenderer.on("install:error", handler);
+    return () => ipcRenderer.off("install:error", handler);
   },
-
-  onError: (cb) => {
-    const listener = (_ev, data) => cb(data);
-    ipcRenderer.on("install:error", listener);
-    return () => ipcRenderer.removeListener("install:error", listener);
-  },
+  confirm: (message) => ipcRenderer.invoke("ui:confirm", message)
 });
